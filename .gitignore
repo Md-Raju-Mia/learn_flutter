@@ -1,0 +1,9 @@
+# IntelliJ / Android Studio
+.idea/
+*.iml
+
+# Dart / Flutter generated files
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
