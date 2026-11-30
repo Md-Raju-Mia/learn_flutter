@@ -3,13 +3,17 @@ const version = '0.0.1'; // Add this line
 
 void main(List<String> arguments) {
   if (arguments.isEmpty || arguments.first == 'help') {
-    printUsage(); // Change this from 'Hello, Dart!'
+    printUsage();
   } else if (arguments.first == 'version') {
     print('Dartpedia CLI version $version');
+  } else if (arguments.first == 'search') {
+    // Add this new block:
+    print('Search command recognized!');
   } else {
-    printUsage(); // Catch-all for any unrecognized command.
+    printUsage();
   }
 }
+
 
 void printUsage() {
   // Add this new function
@@ -18,3 +22,7 @@ void printUsage() {
   );
 }
 
+///Test the new command: Run your application with the search command:
+///dart bin/cli.dart search
+///You should see:
+///Search command recognized!
