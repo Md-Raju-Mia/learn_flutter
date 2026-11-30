@@ -45,7 +45,45 @@ Now that you've implemented control flow in the `main` function, review the code
 - `arguments.first` accesses the very first argument, which you're using as our command.
 - `version` is declared as a `const`. This means its value is known at compile time, and you can't change it during runtime.
 - `arguments` is a regular (non-constant) variable because its content can change during runtime based on user input.
-  
-  
 
-Prepared by Raju
+
+```dart
+void searchWikipedia(List<String>? arguments) {
+}
+
+```  
+
+
+**List<String>? arguments means that the arguments list itself can be null.**  
+
+**Note**  
+Dart enforces sound null safety, which means you have to explicitly state when a variable can be null. Any variable that isn't marked as nullable is guaranteed to never be null, even in production.  
+
+
+## Dartpedia CLI — Adding the `search` Command
+
+```dart
+void main(List<String> arguments) {
+  if (arguments.isEmpty || arguments.first == 'help') {
+    printUsage();
+  } else if (arguments.first == 'version') {
+    print('Dartpedia CLI version $version');
+  } else if (arguments.first == 'search') {
+    // Add this new block:
+    final inputArgs = arguments.length > 1 ? arguments.sublist(1) : null;
+    searchWikipedia(inputArgs);
+  } else {
+    printUsage();
+  }
+}
+```
+
+Highlights from the preceding code:
+
+- `final` variables can only be set once and are used when you never intend to reassign the variable—even when its value is determined at runtime (such as command-line input), unlike `const` which requires a compile-time constant.
+- `arguments.sublist(1)` creates a new list containing all elements of the `arguments` list *after* the first element (which was `search`).
+- `arguments.length > 1 ? ... : null;` is a conditional **(ternary) operator**. It ensures that if no arguments are provided after the `search` command, `inputArgs` becomes `null`, matching the sample code's behavior for `searchWikipedia`'s `arguments` parameter of `List<String>?`.
+
+
+
+**Prepared by Raju**

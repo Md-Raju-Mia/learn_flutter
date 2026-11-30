@@ -8,7 +8,8 @@ void main(List<String> arguments) {
     print('Dartpedia CLI version $version');
   } else if (arguments.first == 'search') {
     // Add this new block:
-    print('Search command recognized!');
+    final inputArgs = arguments.length > 1 ? arguments.sublist(1) : null;
+    searchWikipedia(inputArgs);
   } else {
     printUsage();
   }
@@ -26,3 +27,17 @@ void printUsage() {
 ///dart bin/cli.dart search
 ///You should see:
 ///Search command recognized!
+
+
+void searchWikipedia(List<String>? arguments) { // Add this new function and add ? to arguments type
+  print('searchWikipedia received arguments: $arguments');
+}
+
+
+///dart bin/cli.dart search Dart Programming
+///You should see:
+/// searchWikipedia received arguments: [Dart, Programming]
+/// Next, run the same command without the extra arguments:
+/// dart bin/cli.dart search
+/// You should see:
+/// searchWikipedia received arguments: null
