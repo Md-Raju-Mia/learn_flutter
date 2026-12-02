@@ -83,7 +83,40 @@ Highlights from the preceding code:
 - `final` variables can only be set once and are used when you never intend to reassign the variable—even when its value is determined at runtime (such as command-line input), unlike `const` which requires a compile-time constant.
 - `arguments.sublist(1)` creates a new list containing all elements of the `arguments` list *after* the first element (which was `search`).
 - `arguments.length > 1 ? ... : null;` is a conditional **(ternary) operator**. It ensures that if no arguments are provided after the `search` command, `inputArgs` becomes `null`, matching the sample code's behavior for `searchWikipedia`'s `arguments` parameter of `List<String>?`.
+  
+  
+```dart
+import 'dart:io';
+```
+**dart:io** is a core library in the Dart SDK, and provides APIs to deal with files, directories, sockets, and HTTP clients and servers, and more.
 
 
+```dart
+void searchWikipedia(List<String>? arguments) {
+  final String articleTitle;
 
+  // If the user didn't pass in arguments, request an article title.
+  if (arguments == null || arguments.isEmpty) {
+    print('Please provide an article title.');
+    // Await input and provide a default empty string if the input is null.
+    articleTitle = stdin.readLineSync() ?? '';
+  } else {
+    // Otherwise, join the arguments into a single string.
+    articleTitle = arguments.join(' ');
+  }
+
+  print('Current article title: $articleTitle');
+}
+```
+
+**This preceding code block introduces a few key concepts:**
+- It declares a final String articleTitle variable. This allows static analysis to detect that articleTitle will be a String and won't be null.
+- An if/else statement then checks if command-line arguments for the search were provided.
+- If arguments are missing, it prompts the user, reads input using stdin.readLineSync(), and safely handles cases where no input is given.
+- If arguments are present, it uses `arguments.join(' ')` to combine them into a single search string.  
+
+**Highlights from the preceding code:**  
+- `stdin.readLineSync() ?? ''` reads the input from the user. While stdin.readLineSync() can return null, the `null-coalescing operator (??)` is used to provide an empty string ('') as a fallback if the input is null. This is a concise way to ensure that the variable is a non-null string.
+- `arguments.join(' ')` concatenates all elements of the arguments list into a single string, using a space as the separator. For example, ['Dart', 'Programming'] becomes "Dart Programming". This is crucial for treating multi-word command-line inputs as a single search phrase.
+- Dart static analysis can detect that articleTitle is guaranteed to be initialized when the print statement is executed. No matter which path is taken through this function body, the variable is non-nullable.
 **Prepared by Raju**
