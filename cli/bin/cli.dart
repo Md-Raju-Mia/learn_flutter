@@ -11,6 +11,7 @@ void main(List<String> arguments) {
   } else if (arguments.first == 'search') {
     // Add this new block:
     final inputArgs = arguments.length > 1 ? arguments.sublist(1) : null;
+    print('searchWikipedia received arguments: $inputArgs');
     searchWikipedia(inputArgs);
   } else {
     printUsage();
@@ -44,7 +45,9 @@ void searchWikipedia(List<String>? arguments) {
     articleTitle = arguments.join(' ');
   }
 
-  print('Current article title: $articleTitle');
+  print('Looking up articles about "$articleTitle". Please wait.');
+  print('Here ya go!');
+  print('(Pretend this is an article about "$articleTitle")');
 }
 
 
