@@ -143,4 +143,26 @@ export 'src/command_runner_base.dart';
 **Highlights from the preceding code:**  
 - `library;` declares this file as a library, which defines the boundaries and public interface of a reusable unit of Dart code.  
 - export 'src/command_runner_base.dart'; is a crucial line that makes declarations from command_runner_base.dart available to other packages that import the command_runner package. Without this export statement, the classes and functions within command_runner_base.dart would be private to the command_runner package, and you wouldn't be able to use them in your dartpedia application.
+
+
+```dart
+enum OptionType { flag, option }
+```
+-  Enums provide compile-time type safety, ensuring code accepts only valid option types.  
+
+## Define the Option class  
+```dart
+class Option {
+  Option(this.name, {required this.type});
+
+  final String name;
+  final OptionType type;
+}
+```
+- `Fields (final String name;, final OptionType type;)`: Variables that store the object's data. Declaring them as **final** ensures they cannot change after creation.  
+- `Constructor (Option(...))`: Instantiates new Option objects. The **this.name** syntax is an initializing formal—**a Dart shortcut** that assigns the argument directly to the instance field before the constructor body runs.  
+- The **required** keyword makes the parameter mandatory.
+
+**Nullable types (String?, Object?):** The question mark ? indicates that a field is optional and can hold `null`  
+
 **Prepared by Raju**
