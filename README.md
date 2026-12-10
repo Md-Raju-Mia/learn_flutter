@@ -5,8 +5,11 @@ dart --version
 Create a new directory called dartpedia to hold your project. Then switch into that directory.
 mkdir dartpedia  
 cd dartpedia  
-dart create cli  
-
+```dart
+dart create cli
+```
+The dart create command generates a basic Dart project named "cli" (for Command Line Interface). It sets up the essential files and directories you need.
+  
 **Run your first Dart program**  
 In the terminal, navigate into your new project directory:  
 cd cli  
@@ -119,4 +122,25 @@ void searchWikipedia(List<String>? arguments) {
 - `stdin.readLineSync() ?? ''` reads the input from the user. While stdin.readLineSync() can return null, the `null-coalescing operator (??)` is used to provide an empty string ('') as a fallback if the input is null. This is a concise way to ensure that the variable is a non-null string.
 - `arguments.join(' ')` concatenates all elements of the arguments list into a single string, using a space as the separator. For example, ['Dart', 'Programming'] becomes "Dart Programming". This is crucial for treating multi-word command-line inputs as a single search phrase.
 - Dart static analysis can detect that articleTitle is guaranteed to be initialized when the print statement is executed. No matter which path is taken through this function body, the variable is non-nullable.
+
+
+```dart
+dart create -t package command_runner
+```
+This command creates a new directory named command_runner with the basic structure of a Dart package.
+
+**command_runner/lib/command_runner.dart**
+```dart
+/// A simple command runner to handle command-line arguments.
+///
+/// More extensive documentation for this library goes here.
+library;
+
+export 'src/command_runner_base.dart';
+// TODO: Export any other libraries intended for clients of this package.
+```
+  
+**Highlights from the preceding code:**  
+- `library;` declares this file as a library, which defines the boundaries and public interface of a reusable unit of Dart code.  
+- export 'src/command_runner_base.dart'; is a crucial line that makes declarations from command_runner_base.dart available to other packages that import the command_runner package. Without this export statement, the classes and functions within command_runner_base.dart would be private to the command_runner package, and you wouldn't be able to use them in your dartpedia application.
 **Prepared by Raju**
