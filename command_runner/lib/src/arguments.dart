@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:collection';
+import 'package:command_runner/logger_helper.dart';
+
 import 'command_runner_base.dart';
 
 
@@ -33,6 +35,7 @@ abstract class Command extends CliElement{
         String? abbr,
         String? valueHelp,
       }) {
+    log.d("addFlag call with value name: $name, help: $help, abbr: $abbr, valuHelp: $valueHelp");
     _options.add(
       Option(
         name,
@@ -43,6 +46,7 @@ abstract class Command extends CliElement{
         type: OptionType.flag,
       ),
     );
+    log.d("Options add Flag $_options");
   }
 
   void addOption(
@@ -52,6 +56,7 @@ abstract class Command extends CliElement{
         String? defaultValue,
         String? valueHelp,
       }) {
+    log.d("addOption call with value name: $name, help: $help, abbr: $abbr, defaultValue: $defaultValue, valuHelp: $valueHelp");
     _options.add(
       Option(
         name,
@@ -62,6 +67,7 @@ abstract class Command extends CliElement{
         type: OptionType.option,
       ),
     );
+    log.d("Options add Option $_options");
   }
 
   FutureOr<Object?> run(ArgResults args);
@@ -132,7 +138,10 @@ class Option extends CliElement {
     return '--$name: $help';
   }
 
-
+  @override
+  String toString() {
+    return 'Option(name: $name, type: $type, abbr: $abbr, help: $help, defaultValue: $defaultValue)';
+  }
 }
 
 

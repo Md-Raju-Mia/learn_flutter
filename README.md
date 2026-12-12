@@ -296,8 +296,53 @@ var numbers = [10, 25, 30, 45]; আমরা এমন সংখ্যা খু
 - শুধু প্রথমটি চাই? → .firstWhere()
 - আছে কি নাই জানতে চাই? → .any()
 
+```dart
+var commandRunner = CommandRunner()..addCommand(HelpCommand());
+```
+এখানে .. (Cascade Notation)
+### ক্যাস্কেড অপারেটর (..) কী করে?  
+একই অবজেক্টের ওপর মেথড কল করে মূল অবজেক্টটিকেই আবার ভ্যারিয়েবলে বসায়।  
 
+// ক্যাস্কেড ছাড়া ২ লাইনে লিখলে এমন হতো:
+```dart
+var commandRunner = CommandRunner();
+commandRunner.addCommand(HelpCommand());
+```
+**OOP-র নিয়ম (Polymorphism) বলে:**  
+"কোনো মেথড যদি তার প্যারামিটারে কোনো প্যারেন্ট (Parent/Super) ক্লাসের অবজেক্ট চায়, তবে সেই জায়গায় তার যেকোনো চাইল্ড (Child/Sub) ক্লাসের অবজেক্ট অনায়াসে পাস করা যাবে।"  
 
+### Dart Project-এ Logger সেটআপ ও ব্যবহারের পূর্ণাঙ্গ গাইড
 
+Dart প্রজেক্টে কালারফুল, বর্ডারযুক্ত এবং সহজে ডিবাগিং করার জন্য `logger` প্যাকেজ ব্যবহার করার নিয়ম নিচে ধাপে ধাপে দেওয়া হলো:
 
+---
+
+**ধাপ ১: প্যাকেজ ইন্সটল করা**
+আপনার প্রজেক্টের টার্মিনালে (Terminal) গিয়ে নিচের কমান্ডটি রান করুন:
+
+```bash
+dart pub add logger
+```
+**ধাপ ২: সেন্ট্রাল হেল্পার ফাইল তৈরি করা**
+প্রজেক্টের lib/ ফোল্ডারের ভেতরে logger_helper.dart নামে একটি নতুন ফাইল তৈরি করুন এবং নিচের কোডটুকু বসিয়ে দিন:  
+```dart
+import 'package:logger/logger.dart';
+
+// ProductionFilter() ব্যবহার করায় সাধারণ রান এবং প্রোডাকশন সব মোডেই কনসোলে আউটপুট দেখাবে
+final log = Logger(
+  filter: ProductionFilter(),
+);
+```
+**ধাপ ৩: প্রজেক্টের যেকোনো ফাইলে ব্যবহার করা**
+প্রজেক্টের যেকোনো ডার্ট ফাইলে কেবল তৈরি করা logger_helper.dart ফাইলটি ইমপোর্ট করে সরাসরি log ব্যবহার করুন:  
+```dart
+import 'package:your_project_name/logger_helper.dart'; // আপনার হেল্পার ফাইলের ইমপোর্ট
+
+void main() {
+  log.d("এটি ডিবাগ মেসেজ (Debug)");     // 🐛 Debug log
+  log.i("এটি তথ্যমূলক মেসেজ (Info)");   // 💡 Info log
+  log.w("এটি সতর্কবার্তা (Warning)");    // ⚠️ Warning log
+  log.e("এটি এরর মেসেজ (Error)");       // ⛔ Error log
+}
+```
 **Prepared by Raju**

@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'arguments.dart';
+import 'package:command_runner/logger_helper.dart';
 
 class HelpCommand extends Command {
   HelpCommand() {
+    log.d("Inside HelpCommand");
     addFlag(
       'verbose',
       abbr: 'v',
@@ -35,10 +37,8 @@ class HelpCommand extends Command {
   }
 
   @override
-  // TODO: implement defaultValue
   Object? get defaultValue => throw UnimplementedError();
 
   @override
-  // TODO: implement valueHelp
   String? get valueHelp => throw UnimplementedError();
 }
