@@ -37,8 +37,13 @@ class HelpCommand extends Command {
   }
 
   @override
-  Object? get defaultValue => throw UnimplementedError();
+  Object? get defaultValue => null;
 
   @override
-  String? get valueHelp => throw UnimplementedError();
+  String? get valueHelp => null;
+
+  @override
+  String toString() {
+    return 'HelpCommand(name: $name, description: $description, help: $help, defaultValue: $defaultValue, valueHelp: $valueHelp)';
+  }
 }

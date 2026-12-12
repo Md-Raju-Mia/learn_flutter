@@ -345,4 +345,31 @@ void main() {
   log.e("এটি এরর মেসেজ (Error)");       // ⛔ Error log
 }
 ```
+
+
+### `command.runner = this;` — Parent-Child Relationship (কমান্ড লিংকিং)
+
+`CommandRunner` ক্লাসের `addCommand` মেথডে এই লাইনটির ভূমিকা নিচে সহজভাবে ব্যাখ্যা করা হলো:
+
+```dart
+void addCommand(Command command) {
+  _commands[command.name] = command;
+  command.runner = this; // 👈 Parent-Child Linking
+}
+```
+
+#### 📌 **উপাদানসমূহ:**
+* **`command`**: যে চাইল্ড কমান্ডটি যোগ করা হচ্ছে (যেমন: `HelpCommand()`)।
+* **`command.runner`**: `Command` অ্যাবস্ট্রাক্ট ক্লাসে ঘোষিত `late CommandRunner runner;` ভ্যারিয়েবল।
+* **`this`**: বর্তমান যে `CommandRunner` অবজেক্টের ভেতর থেকে মেথডটি রান হচ্ছে।
+
+#### 💡 **মূল কাজ:**
+এটি চাইল্ড কমান্ডটির (`HelpCommand`) সাথে তার অভিভাবক (`CommandRunner`)-এর **হ্যান্ডশেক বা সম্পর্ক তৈরি করে**।
+
+#### ⚠️ **কেন এটি প্রয়োজনীয়?**
+`HelpCommand` নিজের কাজ সম্পন্ন করতে অভিভাবক `CommandRunner`-এর ওপর নির্ভরশীল (যেমন: `runner.usage` এবং `runner.commands` অ্যাক্সেস করতে)। 
+যদি `command.runner = this;` দিয়ে লিংক না করা হতো, তবে `HelpCommand` তার অভিভাবককে চিনতে পারত না এবং **`LateInitializationError`** থ্রো করে অ্যাপ ক্র্যাশ করত।
+
+---
+
 **Prepared by Raju**

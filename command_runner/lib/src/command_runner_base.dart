@@ -18,11 +18,15 @@ class CommandRunner {
     }
   }
 
-  void addCommand(Command command) {
-    log.d("addCommand starts for: ${command.name}");
+  void
+
+  addCommand(Command command) {
+    log.d("Inside add command with HealthCommand() object");
+    log.d("Here `command.name` value is: ${command.name}");
+    log.d("Here command object value is: $command");
     _commands[command.name] = command;
+    log.i("_commands: $_commands");
     command.runner = this;
-    log.d("Command added successfully! _commands map is now: $_commands");
   }
 
   ArgResults parse(List<String> input) {

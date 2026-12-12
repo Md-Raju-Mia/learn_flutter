@@ -77,6 +77,11 @@ abstract class Command extends CliElement{
     return '$name:  $description';
   }
 
+  @override
+  String toString() {
+    return 'Parent-Command(name: $name, description: $description, options: $options)';
+  }
+
 }
 
 enum OptionType {
